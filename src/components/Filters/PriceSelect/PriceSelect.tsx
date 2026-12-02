@@ -1,10 +1,10 @@
-import { type ChangeEvent } from "react";
+import Dropdown from "../../Dropdown/Dropdown";
 import { useMoney } from "../../Price/Price";
 import s from "../PriceSelect/PriceSelect.module.css";
 
 interface PriceSelectProps {
   value: string;
-  onChange: (e: ChangeEvent<HTMLSelectElement>) => void;
+  onChange: (value: string) => void;
 }
 
 // Max price per day in EUR; shown in the currency chosen in the header
@@ -18,14 +18,13 @@ const PriceSelect = ({ value, onChange }: PriceSelectProps) => {
       <label htmlFor="price" className={s.label}>
         Price / day
       </label>
-      <select id="price" name="price" value={value} onChange={onChange} className="field">
-        <option value="">Any price</option>
-        {prices.map((price) => (
-          <option key={price} value={price}>
-            Up to {money(Number(price))}
-          </option>
-        ))}
-      </select>
+      <Dropdown
+        id="price"
+        value={value}
+        onChange={onChange}
+        placeholder="Any price"
+        options={prices.map((price) => ({ value: price, label: `Up to ${money(Number(price))}` }))}
+      />
     </div>
   );
 };

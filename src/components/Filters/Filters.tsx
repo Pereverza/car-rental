@@ -39,17 +39,13 @@ const Filters = ({ onFilter, brands }: FiltersProps) => {
 
   return (
     <form className={s.filters} onSubmit={handleSubmit}>
-      <BrandSelect
-        value={brand}
-        onChange={(e) => setBrand(e.target.value)}
-        brands={brands}
-      />
-      <PriceSelect value={price} onChange={(e) => setPrice(e.target.value)} />
+      <BrandSelect value={brand} onChange={setBrand} brands={brands} />
+      <PriceSelect value={price} onChange={setPrice} />
       <MileageRange
         from={mileageFrom}
         to={mileageTo}
-        onFromChange={(e) => setMileageFrom(e.target.value)}
-        onToChange={(e) => setMileageTo(e.target.value)}
+        onFromChange={setMileageFrom}
+        onToChange={setMileageTo}
       />
       <div className={s.actions}>
         <button type="submit" className="btn-primary">

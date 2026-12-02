@@ -15,16 +15,7 @@
 }
 
 .rangeBox {
-  display: flex;
-}
-
-.left {
-  border-top-right-radius: 0;
-  border-bottom-right-radius: 0;
-}
-
-.right {
-  margin-left: -1px;
-  border-top-left-radius: 0;
-  border-bottom-left-radius: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
 }

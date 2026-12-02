@@ -1,4 +1,7 @@
 .filters {
+  /* Keeps the open dropdown list above the chips and car cards */
+  position: relative;
+  z-index: 10;
   display: grid;
   grid-template-columns: 1fr 1fr 1.6fr auto;
   align-items: end;

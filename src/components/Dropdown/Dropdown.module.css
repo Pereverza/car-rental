@@ -1,0 +1,124 @@
+.root {
+  position: relative;
+  min-width: 0;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s, background-color 0.2s;
+}
+
+.trigger:hover {
+  border-color: var(--border-strong);
+}
+
+.trigger:focus-visible,
+.open .trigger {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(46, 232, 143, 0.14);
+}
+
+.hasValue {
+  color: var(--text);
+  background: rgba(46, 232, 143, 0.08);
+}
+
+.value {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.chevron {
+  flex-shrink: 0;
+  font-size: 14px;
+  color: var(--accent);
+  transition: transform 0.2s;
+}
+
+.open .chevron {
+  transform: rotate(180deg);
+}
+
+.list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  z-index: 30;
+  width: 100%;
+  min-width: 180px;
+  max-height: 288px;
+  padding: 6px;
+  overflow-y: auto;
+  border-radius: 14px;
+  background: rgba(8, 22, 15, 0.97);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6), 0 0 32px rgba(46, 232, 143, 0.16);
+  backdrop-filter: blur(14px);
+  animation: drop 0.16s ease-out;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(46, 232, 143, 0.4) transparent;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #cfe9dc;
+  cursor: pointer;
+}
+
+.placeholder {
+  color: var(--muted);
+}
+
+.active {
+  color: var(--text);
+  background: rgba(46, 232, 143, 0.12);
+}
+
+.selected {
+  color: var(--accent);
+}
+
+.check {
+  flex-shrink: 0;
+  font-size: 16px;
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .list {
+    animation: none;
+  }
+}
