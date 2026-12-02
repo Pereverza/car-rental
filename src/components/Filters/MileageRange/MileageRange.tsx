@@ -8,34 +8,38 @@ interface MileageRangeProps {
   onToChange: (e: ChangeEvent<HTMLSelectElement>) => void;
 }
 
-const mileageValues = ["3000", "3500", "4000", "4500", "5000", "5500", "6000"];
+// Real odometer values of rental cars (km)
+const mileageValues = ["10000", "20000", "30000", "40000", "50000", "60000"];
 
-const MileageRange = ({
-  from,
-  to,
-  onFromChange,
-  onToChange,
-}: MileageRangeProps) => {
+const MileageRange = ({ from, to, onFromChange, onToChange }: MileageRangeProps) => {
   return (
     <div className={s.wrapper}>
-      <label className={s.label}>Car mileage / km</label>
+      <span className={s.label}>Car mileage / km</span>
       <div className={s.rangeBox}>
-        <select value={from} onChange={onFromChange} className={s.selectLeft}>
+        <select
+          value={from}
+          onChange={onFromChange}
+          className={`field ${s.left}`}
+          aria-label="Mileage from"
+        >
           <option value="">From</option>
           {mileageValues.map((val) => (
             <option key={`from-${val}`} value={val}>
-              From {Number(val).toLocaleString()}
+              From {Number(val).toLocaleString("en-US")}
             </option>
           ))}
         </select>
 
-        <div className={s.divider} />
-
-        <select value={to} onChange={onToChange} className={s.selectRight}>
+        <select
+          value={to}
+          onChange={onToChange}
+          className={`field ${s.right}`}
+          aria-label="Mileage to"
+        >
           <option value="">To</option>
           {mileageValues.map((val) => (
             <option key={`to-${val}`} value={val}>
-              To {Number(val).toLocaleString()}
+              To {Number(val).toLocaleString("en-US")}
             </option>
           ))}
         </select>

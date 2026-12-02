@@ -1,0 +1,59 @@
+.switcher {
+  position: relative;
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border);
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 11px;
+  border: none;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  color: var(--muted);
+  background: transparent;
+  transition: color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+.option:hover {
+  color: var(--text);
+}
+
+.symbol {
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.active,
+.active:hover {
+  color: #02140b;
+  background: var(--accent);
+  box-shadow: 0 0 18px rgba(46, 232, 143, 0.55);
+}
+
+.live {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

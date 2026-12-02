@@ -1,71 +1,79 @@
 import { type FC } from "react";
-import type { Car } from "../../redux/Slice/carsSlice";
 import { Link } from "react-router-dom";
-import { useDispatch, useSelector } from "react-redux";
+import { BsFuelPump, BsGeoAlt, BsPeople } from "react-icons/bs";
+import { TbManualGearbox } from "react-icons/tb";
+import type { Car } from "../../redux/Slice/carsSlice";
 import { toggleFavorite } from "../../redux/Slice/favoritesSlice";
+import { useAppDispatch, useAppSelector } from "../../Hooks/hooks";
 import HeartIcon from "../HeartIcon/HeartIcon";
+import CarPhoto from "../CarPhoto/CarPhoto";
+import Price from "../Price/Price";
 import s from "./CarCard.module.css";
-import { store } from "../../Store/store";
 
 interface CarCardProps {
   car: Car;
 }
 
 const CarCard: FC<CarCardProps> = ({ car }) => {
-  const dispatch = useDispatch();
-  const favorites = useSelector(
-    (state: ReturnType<typeof store.getState>) => state.favorites
-  );
-  const isFavorite = favorites.includes(car.id);
+  const dispatch = useAppDispatch();
+  const isFavorite = useAppSelector((state) => state.favorites.includes(car.id));
+  const city = car.address.split(",")[1]?.trim();
 
   return (
-    <div className={s.carCard}>
-      <button
-        className={s.favoriteButton}
-        onClick={() => dispatch(toggleFavorite(car.id))}
-        aria-label="Add to favorites"
-      >
-        <HeartIcon active={isFavorite} size={16} />
-      </button>
+    <article className={s.card}>
+      <div className={s.media}>
+        <CarPhoto car={car} className={s.photo} />
+        <span className={s.category}>{car.category}</span>
+        <button
+          type="button"
+          className={`${s.favoriteButton} ${isFavorite ? s.favoriteActive : ""}`}
+          onClick={() => dispatch(toggleFavorite(car.id))}
+          aria-label={isFavorite ? "Remove from favorites" : "Add to favorites"}
+          aria-pressed={isFavorite}
+        >
+          <HeartIcon active={isFavorite} size={18} />
+        </button>
+      </div>
 
-      <img
-        src={car.img}
-        alt={`${car.brand} ${car.model}`}
-        className={s.carImage}
-      />
-
-      <div className={s.carInfo}>
-        <div className={s.carTitle}>
-          <div>
-            <span className={s.brand}>{car.brand}</span>{" "}
-            <Link to={`/catalog/${car.id}`} className={s.modelLink}>
-              {car.model}
-            </Link>
-            , {car.year}
-          </div>
-          <span className={s.carPrice}>
-            {new Intl.NumberFormat("en-US", {
-              style: "currency",
-              currency: "USD",
-              maximumFractionDigits: 0,
-            }).format(Number(car.rentalPrice))}
-          </span>
+      <div className={s.body}>
+        <div className={s.titleRow}>
+          <h3 className={s.title}>
+            {car.brand} <span className={s.model}>{car.model}</span>
+          </h3>
+          <span className={s.year}>{car.year}</span>
         </div>
 
-        <p className={s.carLocation}>
-          {car.address.split(",")[1]?.trim()} |{" "}
-          {car.address.split(",")[2]?.trim()} | {car.rentalCompany}
+        <p className={s.location}>
+          <BsGeoAlt aria-hidden="true" />
+          {city} · {car.rentalCompany}
         </p>
 
-        <p className={s.carDetails}>
-          {car.type} | {car.mileage.toLocaleString("en-US")} km
-        </p>
+        <ul className={s.specs}>
+          <li>
+            <TbManualGearbox aria-hidden="true" />
+            {car.transmission}
+          </li>
+          <li>
+            <BsFuelPump aria-hidden="true" />
+            {car.fuel}
+          </li>
+          <li>
+            <BsPeople aria-hidden="true" />
+            {car.seats} seats
+          </li>
+        </ul>
 
-        <Link to={`/catalog/${car.id}`} className={s.carButton}>
-          Read more
-        </Link>
+        <div className={s.footer}>
+          <p className={s.price}>
+            <Price eur={Number(car.rentalPrice)} className={s.amount} />
+            <span className={s.per}>/ day</span>
+          </p>
+          <Link to={`/catalog/${car.id}`} className={s.button}>
+            Details
+          </Link>
+        </div>
       </div>
-    </div>
+    </article>
   );
 };
 

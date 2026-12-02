@@ -1,5 +1,5 @@
 import React from "react";
-import styles from "../BrandSelect/BrandSelect.module.css";
+import s from "../BrandSelect/BrandSelect.module.css";
 
 interface Props {
   value: string;
@@ -8,10 +8,12 @@ interface Props {
 }
 
 const BrandSelect: React.FC<Props> = ({ value, brands, onChange }) => (
-  <div className={styles.selectGroup}>
-    <label className={styles.label}>Car brand</label>
-    <select value={value} onChange={onChange} className={styles.select}>
-      <option value="">Choose a brand</option>
+  <div className={s.wrapper}>
+    <label htmlFor="brand" className={s.label}>
+      Car brand
+    </label>
+    <select id="brand" value={value} onChange={onChange} className="field">
+      <option value="">All brands</option>
       {brands.map((b) => (
         <option key={b} value={b}>
           {b}

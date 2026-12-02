@@ -1,23 +1,29 @@
 .favoritesPage {
-    padding: 40px;
-  }
-  
-  .title {
-    text-align: center;
-    font-size: 32px;
-    margin-bottom: 24px;
-  }
-  
-  .empty {
-    text-align: center;
-    font-size: 18px;
-    color: #777;
-  }
-  
-  .cardList {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px;
-    justify-content: center;
-  }
-  
+  padding-top: 48px;
+  padding-bottom: 72px;
+}
+
+.title {
+  margin-bottom: 28px;
+  font-size: clamp(30px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.8px;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding: 64px 24px;
+  text-align: center;
+  color: var(--muted);
+  border-radius: var(--radius);
+  border: 1px dashed var(--border-strong);
+}
+
+.cardList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 24px;
+}

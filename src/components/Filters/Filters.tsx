@@ -4,13 +4,15 @@ import PriceSelect from "../Filters/PriceSelect/PriceSelect";
 import MileageRange from "../Filters/MileageRange/MileageRange";
 import s from "../Filters/Filters.module.css";
 
+export type FilterValues = {
+  brand?: string;
+  rentalPrice?: string;
+  mileageFrom?: string;
+  mileageTo?: string;
+};
+
 interface FiltersProps {
-  onFilter: (filters: {
-    brand?: string;
-    rentalPrice?: string;
-    mileageFrom?: string;
-    mileageTo?: string;
-  }) => void;
+  onFilter: (filters: FilterValues) => void;
   brands: string[];
 }
 
@@ -24,6 +26,16 @@ const Filters = ({ onFilter, brands }: FiltersProps) => {
     e.preventDefault();
     onFilter({ brand, rentalPrice: price, mileageFrom, mileageTo });
   };
+
+  const handleReset = () => {
+    setBrand("");
+    setPrice("");
+    setMileageFrom("");
+    setMileageTo("");
+    onFilter({});
+  };
+
+  const hasValues = Boolean(brand || price || mileageFrom || mileageTo);
 
   return (
     <form className={s.filters} onSubmit={handleSubmit}>
@@ -39,9 +51,16 @@ const Filters = ({ onFilter, brands }: FiltersProps) => {
         onFromChange={(e) => setMileageFrom(e.target.value)}
         onToChange={(e) => setMileageTo(e.target.value)}
       />
-      <button type="submit" className={s.button}>
-        Search
-      </button>
+      <div className={s.actions}>
+        <button type="submit" className="btn-primary">
+          Search
+        </button>
+        {hasValues && (
+          <button type="button" className={s.reset} onClick={handleReset}>
+            Reset
+          </button>
+        )}
+      </div>
     </form>
   );
 };

@@ -1,29 +1,15 @@
 .wrapper {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .label {
-  font-weight: 400;
-  font-size: 12px;
-  color: #9ca3af;
-  margin-bottom: 8px;
   display: block;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+  color: var(--muted);
 }
-
-.select {
-  border-radius: 12px;
-  padding: 12px 16px;
-  width: 204px;
-  height: 44px;
-  font-size: 14px;
-  border: 1px solid #f7f7f7;
-  background-color: #f7f7f7;
-}
-
-.select:focus {
-  outline: none;
-  border-color: #007bff;
-}
-
-  

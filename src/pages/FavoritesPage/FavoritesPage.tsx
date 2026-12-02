@@ -1,23 +1,25 @@
-import { useSelector } from "react-redux";
-import { store } from "../../Store/store";
+import { Link } from "react-router-dom";
+import { useAppSelector } from "../../Hooks/hooks";
 import CarCard from "../../components/CarCard/CarCard";
+import { cars } from "../../data/cars";
 import s from "./FavoritesPage.module.css";
 
 const FavoritesPage = () => {
-  const favorites = useSelector(
-    (state: ReturnType<typeof store.getState>) => state.favorites as string[]
-  );
-  const cars = useSelector(
-    (state: ReturnType<typeof store.getState>) => state.cars.items
-  );
+  const favorites = useAppSelector((state) => state.favorites);
+  // Take cars from the full catalog, not only from the loaded page
   const favoriteCars = cars.filter((car) => favorites.includes(car.id));
 
   return (
-    <div className={s.favoritesPage}>
-      <h1 className={s.title}>Your Favorite Cars</h1>
+    <div className={`container ${s.favoritesPage}`}>
+      <h1 className={s.title}>Your favorite cars</h1>
 
       {favoriteCars.length === 0 ? (
-        <p className={s.empty}>No favorites yet 💔</p>
+        <div className={s.empty}>
+          <p>You have not saved any cars yet. Tap the heart on a car to keep it here.</p>
+          <Link to="/catalog" className="btn-primary">
+            Browse the catalog
+          </Link>
+        </div>
       ) : (
         <div className={s.cardList}>
           {favoriteCars.map((car) => (

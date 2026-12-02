@@ -2,85 +2,113 @@ import { type FC, useState } from "react";
 import DatePicker from "react-datepicker";
 import "react-datepicker/dist/react-datepicker.css";
 import { toast } from "react-toastify";
+import { useMoney } from "../Price/Price";
+import type { Car } from "../../redux/Slice/carsSlice";
 import s from "./BookingForm.module.css";
 
-const BookingForm: FC = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    comment: "",
-  });
+const DAY = 24 * 60 * 60 * 1000;
 
-  const [bookingDate, setBookingDate] = useState<Date | null>(null);
+interface Props {
+  car: Car;
+}
 
-  const handleChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
+const BookingForm: FC<Props> = ({ car }) => {
+  const money = useMoney();
+  const [formData, setFormData] = useState({ name: "", email: "", comment: "" });
+  const [[startDate, endDate], setDates] = useState<[Date | null, Date | null]>([null, null]);
+
+  const pricePerDay = Number(car.rentalPrice);
+  // Same pick-up and return day still counts as one rental day
+  const days =
+    startDate && endDate
+      ? Math.max(1, Math.round((endDate.getTime() - startDate.getTime()) / DAY))
+      : 0;
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    toast.success("✅ Thank you! Your booking has been submitted.");
+    if (!startDate || !endDate) {
+      toast.error("Please choose pick-up and return dates.");
+      return;
+    }
 
-    console.log("Submitted:", {
-      ...formData,
-      bookingDate: bookingDate ? bookingDate.toLocaleDateString() : "",
-    });
+    toast.success(
+      `Thank you, ${formData.name}! ${car.brand} ${car.model} is reserved for ${days} ${
+        days === 1 ? "day" : "days"
+      }. We will email you at ${formData.email}.`
+    );
 
-    // Reset
     setFormData({ name: "", email: "", comment: "" });
-    setBookingDate(null);
+    setDates([null, null]);
   };
 
   return (
     <form onSubmit={handleSubmit} className={s.form}>
-      <div className={s.titleWrapper}>
-        <h2 className={s.title}>Book your car now</h2>
-        <p className={s.subtitle}>
-          Stay connected! We are always ready to help you.
-        </p>
+      <div>
+        <h2 className={s.title}>Book this car</h2>
+        <p className={s.subtitle}>No payment now: you pay at pick-up.</p>
       </div>
 
-      <div className={s.fieldsWrapper}>
+      <div className={s.fields}>
         <input
+          className="field"
           type="text"
           name="name"
-          placeholder="Name"
+          placeholder="Your name"
           value={formData.name}
           onChange={handleChange}
+          autoComplete="name"
           required
         />
-
         <input
+          className="field"
           type="email"
           name="email"
           placeholder="Email"
           value={formData.email}
           onChange={handleChange}
+          autoComplete="email"
           required
         />
-
         <DatePicker
-          selected={bookingDate}
-          onChange={(date) => setBookingDate(date)}
-          placeholderText="Booking date"
-          className={s.dateInput}
+          selectsRange
+          startDate={startDate}
+          endDate={endDate}
+          onChange={(dates) => setDates(dates)}
+          minDate={new Date()}
+          monthsShown={1}
+          placeholderText="Pick-up date – return date"
+          className="field"
           dateFormat="dd.MM.yyyy"
           calendarStartDay={1}
-          required
         />
-
         <textarea
+          className={`field ${s.textarea}`}
           name="comment"
-          placeholder="Comment"
+          placeholder="Comment (flight number, child seat...)"
           value={formData.comment}
           onChange={handleChange}
         />
       </div>
 
-      <button type="submit" className={s.submitButton}>
+      <div className={s.summary} aria-live="polite">
+        {days > 0 ? (
+          <>
+            <span>
+              {days} {days === 1 ? "day" : "days"} × {money(pricePerDay)}
+            </span>
+            <strong className={s.total}>{money(days * pricePerDay)}</strong>
+          </>
+        ) : (
+          <span>Choose dates to see the total price</span>
+        )}
+      </div>
+
+      <button type="submit" className="btn-primary">
         Book now
       </button>
     </form>

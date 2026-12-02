@@ -21,7 +21,7 @@ const AppWrapper = () => {
         <Route path="*" element={<Navigate to="/" />} />
       </Routes>
 
-      <ToastContainer position="top-right" autoClose={3000} />
+      <ToastContainer position="top-right" autoClose={4000} theme="dark" />
     </>
   );
 };

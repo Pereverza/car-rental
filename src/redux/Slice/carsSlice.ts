@@ -5,18 +5,26 @@ import {
 import { fetchCarsAPI } from "../../services/api";
 
 
+export type CarCategory = "Economy" | "Compact" | "SUV" | "Minivan" | "Premium";
+
 export interface Car {
   id: string;
   year: number;
   brand: string;
   model: string;
   type: string;
-  img: string;
+  category: CarCategory;
+  transmission: "Manual" | "Automatic";
+  fuel: "Petrol" | "Diesel" | "Hybrid";
+  seats: number;
+  /** Wikipedia article title: the photo is loaded from the Wikipedia API */
+  wikiTitle: string;
   description: string;
   fuelConsumption: string;
   engineSize: string;
   accessories: string[];
   functionalities: string[];
+  /** Price per day in EUR (base currency) */
   rentalPrice: string;
   rentalCompany: string;
   address: string;
